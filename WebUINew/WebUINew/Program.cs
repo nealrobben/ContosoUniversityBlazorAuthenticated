@@ -1,5 +1,6 @@
 using WebUINew.Client.Pages;
 using WebUINew.Components;
+using MudBlazor.Services;
 
 namespace WebUINew;
 
@@ -13,6 +14,8 @@ public class Program
         builder.Services.AddRazorComponents()
             .AddInteractiveServerComponents()
             .AddInteractiveWebAssemblyComponents();
+
+        builder.Services.AddMudServices();
 
         var app = builder.Build();
 
