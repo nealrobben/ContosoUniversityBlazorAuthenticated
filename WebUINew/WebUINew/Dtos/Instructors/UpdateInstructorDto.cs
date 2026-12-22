@@ -1,0 +1,3 @@
+﻿namespace WebUINew.Dtos.Instructors;
+
+public record UpdateInstructorDto(int? InstructorId, string LastName, string FirstName, DateTime HireDate, string OfficeLocation, string ProfilePictureName);
