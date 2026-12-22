@@ -1,6 +1,37 @@
-﻿namespace WebUINew.Client.Pages.Instructors;
+﻿using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.Localization;
+using MudBlazor;
+using WebUINew.Client.Mappers;
+using WebUINew.Client.Services;
+using WebUINew.Client.ViewModels.Instructors;
+
+namespace WebUINew.Client.Pages.Instructors;
 
 public partial class InstructorDetails
 {
-    
+    [Inject]
+    public IStringLocalizer<InstructorDetails> Localizer { get; set; }
+
+    [Inject]
+    public IInstructorService InstructorService { get; set; }
+
+    [CascadingParameter]
+    IMudDialogInstance MudDialog { get; set; }
+
+    [Parameter]
+    public int InstructorId { get; set; }
+
+    public InstructorDetailVM Instructor { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var dto = await InstructorService.GetAsync(InstructorId.ToString());
+
+        Instructor = InstructorViewModelMapper.ToViewModel(dto);
+    }
+
+    public void Close()
+    {
+        MudDialog.Cancel();
+    }
 }
