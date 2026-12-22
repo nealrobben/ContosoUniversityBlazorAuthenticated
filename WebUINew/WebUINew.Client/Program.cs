@@ -18,13 +18,7 @@ internal class Program
             BaseAddress = new Uri(builder.HostEnvironment.BaseAddress)
         });
 
-        builder.Services.AddScoped<ClientSettingService>(); //TODO: move to separate function/class
-        builder.Services.AddScoped<IFileUploadService, FileUploadService>();
-
-        builder.Services.AddScoped<ICourseService, CourseService>();
-        builder.Services.AddScoped<IDepartmentService, DepartmentService>();
-        builder.Services.AddScoped<IInstructorService, InstructorService>();
-        builder.Services.AddScoped<IStudentService, StudentService>();
+        ClientDependencies.Register(builder.Services);
 
         await builder.Build().RunAsync();
     }

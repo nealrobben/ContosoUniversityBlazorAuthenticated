@@ -1,4 +1,5 @@
 using MudBlazor.Services;
+using WebUINew.Client;
 using WebUINew.Client.Pages;
 using WebUINew.Client.Services;
 using WebUINew.Components;
@@ -24,13 +25,7 @@ public class Program
             BaseAddress = new Uri(builder.Configuration["BaseAddress"] ?? "https://localhost:5001/")
         });
 
-        builder.Services.AddScoped<ClientSettingService>(); //TODO: Reference code from client project instead of duplicating it here
-        builder.Services.AddScoped<IFileUploadService, FileUploadService>();
-
-        builder.Services.AddScoped<ICourseService, CourseService>();
-        builder.Services.AddScoped<IDepartmentService, DepartmentService>();
-        builder.Services.AddScoped<IInstructorService, InstructorService>();
-        builder.Services.AddScoped<IStudentService, StudentService>();
+        ClientDependencies.Register(builder.Services);
 
         var app = builder.Build();
 
