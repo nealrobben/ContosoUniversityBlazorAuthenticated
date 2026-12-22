@@ -1,6 +1,37 @@
-﻿namespace WebUINew.Client.Pages.Departments;
+﻿using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.Localization;
+using MudBlazor;
+using WebUINew.Client.Mappers;
+using WebUINew.Client.Services;
+using WebUINew.Client.ViewModels.Departments;
+
+namespace WebUINew.Client.Pages.Departments;
 
 public partial class DepartmentDetails
 {
-    
+    [CascadingParameter]
+    IMudDialogInstance MudDialog { get; set; }
+
+    [Inject]
+    private IDepartmentService DepartmentService { get; set; }
+
+    [Inject]
+    private IStringLocalizer<DepartmentDetails> Localizer { get; set; }
+
+    public DepartmentDetailVM Department { get; set; }
+
+    [Parameter]
+    public int DepartmentId { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var dto = await DepartmentService.GetAsync(DepartmentId.ToString());
+
+        Department = DepartmentViewModelMapper.ToViewModel(dto);
+    }
+
+    public void Close()
+    {
+        MudDialog.Cancel();
+    }
 }
