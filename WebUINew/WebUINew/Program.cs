@@ -16,6 +16,7 @@ public class Program
             .AddInteractiveWebAssemblyComponents();
 
         builder.Services.AddMudServices();
+        builder.Services.AddLocalization(opts => { opts.ResourcesPath = "Localization"; });
 
         var app = builder.Build();
 

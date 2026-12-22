@@ -10,6 +10,7 @@ internal class Program
         var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
         builder.Services.AddMudServices();
+        builder.Services.AddLocalization(opts => { opts.ResourcesPath = "Localization"; });
 
         await builder.Build().RunAsync();
     }

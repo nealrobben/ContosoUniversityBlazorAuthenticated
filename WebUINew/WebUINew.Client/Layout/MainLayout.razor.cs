@@ -10,8 +10,8 @@ public partial class MainLayout
     //[Inject]
     //public ClientSettingService ClientSettingService { get; set; }
 
-    //[Inject]
-    //public IStringLocalizer<MainLayout> Localizer { get; set; }
+    [Inject]
+    public IStringLocalizer<MainLayout> Localizer { get; set; }
 
     private bool _drawerOpen = true;
     private MudTheme _currentTheme;
@@ -22,7 +22,7 @@ public partial class MainLayout
         _currentTheme = Themes.DefaultTheme;
     }
 
-    void DrawerToggle()
+    private void DrawerToggle()
     {
         _drawerOpen = !_drawerOpen;
     }
