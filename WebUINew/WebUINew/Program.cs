@@ -1,6 +1,7 @@
-using WebUINew.Client.Pages;
-using WebUINew.Components;
 using MudBlazor.Services;
+using WebUINew.Client.Pages;
+using WebUINew.Client.Services;
+using WebUINew.Components;
 
 namespace WebUINew;
 
@@ -17,6 +18,19 @@ public class Program
 
         builder.Services.AddMudServices();
         builder.Services.AddLocalization(opts => { opts.ResourcesPath = "Localization"; });
+
+        builder.Services.AddScoped(sp => new HttpClient
+        {
+            BaseAddress = new Uri(builder.Configuration["BaseAddress"] ?? "https://localhost:5001/")
+        });
+
+        builder.Services.AddScoped<ClientSettingService>(); //TODO: Reference code from client project instead of duplicating it here
+        builder.Services.AddScoped<IFileUploadService, FileUploadService>();
+
+        builder.Services.AddScoped<ICourseService, CourseService>();
+        builder.Services.AddScoped<IDepartmentService, DepartmentService>();
+        builder.Services.AddScoped<IInstructorService, InstructorService>();
+        builder.Services.AddScoped<IStudentService, StudentService>();
 
         var app = builder.Build();
 

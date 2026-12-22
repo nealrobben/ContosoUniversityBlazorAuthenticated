@@ -13,6 +13,11 @@ internal class Program
         builder.Services.AddMudServices();
         builder.Services.AddLocalization(opts => { opts.ResourcesPath = "Localization"; });
 
+        builder.Services.AddScoped(sp => new HttpClient
+        {
+            BaseAddress = new Uri(builder.HostEnvironment.BaseAddress)
+        });
+
         builder.Services.AddScoped<ClientSettingService>(); //TODO: move to separate function/class
         builder.Services.AddScoped<IFileUploadService, FileUploadService>();
 
