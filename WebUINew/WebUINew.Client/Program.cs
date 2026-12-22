@@ -19,6 +19,7 @@ internal class Program
         builder.Services.AddScoped<ICourseService, CourseService>();
         builder.Services.AddScoped<IDepartmentService, DepartmentService>();
         builder.Services.AddScoped<IInstructorService, InstructorService>();
+        builder.Services.AddScoped<IStudentService, StudentService>();
 
         await builder.Build().RunAsync();
     }
