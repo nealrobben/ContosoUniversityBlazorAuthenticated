@@ -1,3 +1,86 @@
-﻿@page "/departments"
+﻿@using System.Threading
+@using WebUINew.Client.ViewModels.Departments
+@page "/departments"
 
-<h3>Departments</h3>
+<h2>@Localizer["Departments"]</h2>
+<PageTitle>CU - @Localizer["Departments"]</PageTitle>
+
+<p>
+    <MudIconButton OnClick="(e => OpenDepartmentCreate())"
+                   title="@Localizer["Create"]"
+                   Variant="Variant.Filled"
+                   Icon="fas fa-plus-circle"
+                   Color="Color.Primary"
+                   id="CreateButton">
+    </MudIconButton>
+</p>
+
+<MudTable T="DepartmentOverviewVM"
+          ServerData="@(new Func<TableState, CancellationToken, Task<TableData<DepartmentOverviewVM>>>(ServerReload))"
+          Dense="true" Hover="true" FixedFooter="true" Height="500px" @ref="Table">
+    <ToolBarContent>
+        <MudText Typo="Typo.h6">@Localizer["Departments"]</MudText>
+        <MudSpacer />
+        <MudTextField T="string" Placeholder="@Localizer["Search"]" Adornment="Adornment.Start" @bind-Value="@DepartmentsOverview.MetaData.SearchString"
+                      AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0" id="SearchValue"></MudTextField>
+        <MudIconButton OnClick="Filter"
+                       title="@Localizer["Search"]"
+                       Variant="Variant.Filled"
+                       Icon="fas fa-search"
+                       Color="Color.Primary"
+                       id="SearchButton">
+        </MudIconButton>
+        <MudIconButton OnClick="BackToFullList"
+                       title="@Localizer["BackToFullList"]"
+                       Variant="Variant.Filled"
+                       Icon="fas fa-list"
+                       Color="Color.Primary"
+                       id="BackToFullListButton">
+        </MudIconButton>
+    </ToolBarContent>
+    <HeaderContent>
+        <MudTh><MudTableSortLabel SortLabel="name" T="DepartmentOverviewVM">@Localizer["Name"]</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel SortLabel="budget" T="DepartmentOverviewVM">@Localizer["Budget"]</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel SortLabel="startdate" T="DepartmentOverviewVM">@Localizer["StartDate"]</MudTableSortLabel></MudTh>
+        <MudTh>@Localizer["AdministratorName"]</MudTh>
+        <MudTh></MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="Name">@context.Name</MudTd>
+        <MudTd DataLabel="Budget">@context.Budget.ToString("N2")</MudTd>
+        <MudTd DataLabel="StartDate">@context.StartDate.ToShortDateString()</MudTd>
+        <MudTd DataLabel="AdministratorName">@context.AdministratorName</MudTd>
+        <MudTd DataLabel="">
+            <MudIconButton OnClick="(e => OpenDepartmentEdit(context.DepartmentId))"
+                           title="@Localizer["Edit"]"
+                           Variant="Variant.Filled"
+                           Icon="fas fa-edit"
+                           Color="Color.Primary" Size="Size.Small"
+                           Class="OpenDepartmentEditButton">
+            </MudIconButton>
+            <MudIconButton OnClick="(e => OpenDepartmentDetails(context.DepartmentId))"
+                           title="@Localizer["Details"]"
+                           Variant="Variant.Filled"
+                           Icon="fas fa-eye"
+                           Color="Color.Primary" Size="Size.Small"
+                           Class="OpenDepartmentDetailsButton">
+            </MudIconButton>
+            <MudIconButton OnClick=@(e => DeleteDepartment(context.DepartmentId, $"{context.Name}"))
+                           title="@Localizer["Delete"]"
+                           Variant="Variant.Filled"
+                           Icon="fas fa-trash-alt"
+                           Color="Color.Primary" Size="Size.Small"
+                           Class="DepartmentDeleteButton">
+            </MudIconButton>
+        </MudTd>
+    </RowTemplate>
+    <NoRecordsContent>
+        <MudText>@Localizer["NoMatchingRecordsFound"]</MudText>
+    </NoRecordsContent>
+    <LoadingContent>
+        <MudText>@Localizer["Loading"]</MudText>
+    </LoadingContent>
+    <PagerContent>
+        <MudTablePager />
+    </PagerContent>
+</MudTable>
