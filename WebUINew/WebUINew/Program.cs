@@ -1,8 +1,10 @@
+using Application.Common.Interfaces;
 using MudBlazor.Services;
 using WebUINew.Client;
 using WebUINew.Client.Pages;
 using WebUINew.Client.Services;
 using WebUINew.Components;
+using WebUINew.Services;
 
 namespace WebUINew;
 
@@ -24,6 +26,8 @@ public class Program
         {
             BaseAddress = new Uri(builder.Configuration["BaseAddress"] ?? "https://localhost:5001/")
         });
+
+        builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
         ClientDependencies.Register(builder.Services);
 
