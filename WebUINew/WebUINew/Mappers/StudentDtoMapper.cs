@@ -1,0 +1,36 @@
+﻿using System.Linq;
+using Domain.Entities.Projections.Students;
+using WebUINew.Client.Dtos.Students;
+
+namespace WebUINew.Mappers;
+
+public static class StudentDtoMapper
+{
+    public static StudentForCourseDto ToDto(StudentForCourse model)
+    {
+        return new StudentForCourseDto(model.StudentName, (int)model.StudentGrade);
+    }
+
+    public static StudentsForCourseDto ToDto(StudentsForCourse model)
+    {
+        return new StudentsForCourseDto
+        {
+            Students = model.Students.Select(ToDto).ToList()
+        };
+    }
+
+    public static StudentDetailEnrollmentDto ToDto(StudentDetailEnrollment model)
+    {
+        return new StudentDetailEnrollmentDto(model.CourseTitle, (int)model.Grade);
+    }
+
+    public static StudentDetailDto ToDto(StudentDetail model)
+    {
+        return new StudentDetailDto(model.StudentID, model.LastName, model.FirstName, model.EnrollmentDate, model.ProfilePictureName, model.Enrollments.Select(ToDto).ToList());
+    }
+
+    public static StudentOverviewDto ToDto(StudentOverview model)
+    {
+        return new StudentOverviewDto(model.StudentID, model.FirstName, model.LastName, model.EnrollmentDate);
+    }
+}
