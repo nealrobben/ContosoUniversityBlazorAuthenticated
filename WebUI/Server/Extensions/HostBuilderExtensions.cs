@@ -6,6 +6,7 @@ namespace WebUI.Server.Extensions;
 
 public static class HostBuilderExtensions
 {
+    //TODO: No longer referenced? Why not? Use or remove
     public static IHostBuilder UseSerilog(this IHostBuilder builder)
     {
         var configuration = new ConfigurationBuilder()

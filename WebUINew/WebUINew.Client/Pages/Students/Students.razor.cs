@@ -116,30 +116,15 @@ public partial class Students
 
     public async Task<TableData<StudentOverviewVM>> ServerReload(TableState state, CancellationToken ct)
     {
-        //var searchString = StudentsOverview?.MetaData.SearchString ?? "";
-        //var sortString = state.GetSortString();
+        var searchString = StudentsOverview?.MetaData.SearchString ?? "";
+        var sortString = state.GetSortString();
 
-        //var result = await StudentService.GetAllAsync(sortString, state.Page, searchString, state.PageSize, ct);
+        var result = await StudentService.GetAllAsync(sortString, state.Page, searchString, state.PageSize, ct);
 
-        //return new TableData<StudentOverviewVM>
-        //{
-        //    TotalItems = result.MetaData.TotalRecords,
-        //    Items = result.Records.Select(StudentViewModelMapper.ToViewModel)
-        //};
-
-        return new TableData<StudentOverviewVM>()
+        return new TableData<StudentOverviewVM>
         {
-            TotalItems = 1,
-            Items = new List<StudentOverviewVM>()
-            {
-                new StudentOverviewVM()
-                {
-                    FirstName = "Test",
-                    LastName = "Test",
-                    StudentId = 1,
-                    EnrollmentDate = DateTime.Now
-                }
-            }
-        };//TODO: Implement server reload logic for students
+            TotalItems = result.MetaData.TotalRecords,
+            Items = result.Records.Select(StudentViewModelMapper.ToViewModel)
+        };
     }
 }
