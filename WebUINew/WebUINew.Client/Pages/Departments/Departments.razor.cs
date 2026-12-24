@@ -116,31 +116,15 @@ public partial class Departments
 
     public async Task<TableData<DepartmentOverviewVM>> ServerReload(TableState state, CancellationToken ct)
     {
-        //var searchString = DepartmentsOverview?.MetaData.SearchString ?? "";
-        //var sortString = state.GetSortString();
+        var searchString = DepartmentsOverview?.MetaData.SearchString ?? "";
+        var sortString = state.GetSortString();
 
-        //var result = await DepartmentService.GetAllAsync(sortString, state.Page, searchString, state.PageSize, ct);
+        var result = await DepartmentService.GetAllAsync(sortString, state.Page, searchString, state.PageSize, ct);
 
-        //return new TableData<DepartmentOverviewVM>
-        //{
-        //    TotalItems = result.MetaData.TotalRecords,
-        //    Items = result.Records.Select(DepartmentViewModelMapper.ToViewModel)
-        //};
-
-        return new TableData<DepartmentOverviewVM>()
+        return new TableData<DepartmentOverviewVM>
         {
-            TotalItems = 1,
-            Items = new List<DepartmentOverviewVM>()
-            {
-                new DepartmentOverviewVM()
-                {
-                    DepartmentId = 1,
-                    Name = "Test",
-                    Budget = 1000,
-                    StartDate = DateTime.Now,
-                    AdministratorName = "Test Instructor"
-                }
-            }
+            TotalItems = result.MetaData.TotalRecords,
+            Items = result.Records.Select(DepartmentViewModelMapper.ToViewModel)
         };
     }
 }

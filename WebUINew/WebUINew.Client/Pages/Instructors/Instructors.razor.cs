@@ -130,32 +130,15 @@ public partial class Instructors
 
     public async Task<TableData<InstructorOverviewVM>> ServerReload(TableState state, CancellationToken ct)
     {
-        //var searchString = InstructorsOverview?.MetaData.SearchString ?? "";
-        //var sortString = state.GetSortString();
+        var searchString = InstructorsOverview?.MetaData.SearchString ?? "";
+        var sortString = state.GetSortString();
 
-        //var result = await InstructorService.GetAllAsync(sortString, state.Page, searchString, state.PageSize, ct);
+        var result = await InstructorService.GetAllAsync(sortString, state.Page, searchString, state.PageSize, ct);
 
-        //return new TableData<InstructorOverviewVM>
-        //{
-        //    TotalItems = result.MetaData.TotalRecords,
-        //    Items = result.Records.Select(InstructorViewModelMapper.ToViewModel).ToList()
-        //};
-
-        return new TableData<InstructorOverviewVM>()
+        return new TableData<InstructorOverviewVM>
         {
-            TotalItems = 1,
-            Items = new List<InstructorOverviewVM>()
-            {
-                new InstructorOverviewVM()
-                {
-                    InstructorId = 1,
-                    FirstName = "John",
-                    LastName = "Doe",
-                    HireDate = DateTime.Now,
-                    OfficeLocation = "Test",
-                    CourseAssignments = new List<CourseAssignmentVM>()
-                }
-            }
+            TotalItems = result.MetaData.TotalRecords,
+            Items = result.Records.Select(InstructorViewModelMapper.ToViewModel).ToList()
         };
     }
 

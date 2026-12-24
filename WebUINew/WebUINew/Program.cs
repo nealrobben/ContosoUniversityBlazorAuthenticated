@@ -40,7 +40,7 @@ public class Program
 
         builder.Services.AddScoped(sp => new HttpClient
         {
-            BaseAddress = new Uri(builder.Configuration["BaseAddress"] ?? "https://localhost:5001/")
+            BaseAddress = new Uri(builder.Configuration["BaseAddress"] ?? "https://localhost:5001/") //TODO: 5001 gives errors
         });
 
         builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();

@@ -116,30 +116,15 @@ public partial class Courses
 
     public async Task<TableData<CourseOverviewVM>> ServerReload(TableState state, CancellationToken ct)
     {
-        //var searchString = CoursesOverview?.MetaData.SearchString ?? "";
-        //var sortString = state.GetSortString();
+        var searchString = CoursesOverview?.MetaData.SearchString ?? "";
+        var sortString = state.GetSortString();
 
-        //var result = await CourseService.GetAllAsync(sortString, state.Page, searchString, state.PageSize, ct);
+        var result = await CourseService.GetAllAsync(sortString, state.Page, searchString, state.PageSize, ct);
 
-        //return new TableData<CourseOverviewVM>
-        //{
-        //    TotalItems = result.MetaData.TotalRecords,
-        //    Items = result.Records.Select(CourseViewModelMapper.ToViewModel).ToList()
-        //};
-
-        return new TableData<CourseOverviewVM>()
+        return new TableData<CourseOverviewVM>
         {
-            TotalItems = 1,
-            Items = new List<CourseOverviewVM>()
-            {
-                new CourseOverviewVM()
-                {
-                    CourseId = 1,
-                    Title = "Test",
-                    Credits = 1,
-                    DepartmentName = "Test"
-                }
-            }
+            TotalItems = result.MetaData.TotalRecords,
+            Items = result.Records.Select(CourseViewModelMapper.ToViewModel).ToList()
         };
     }
 }
