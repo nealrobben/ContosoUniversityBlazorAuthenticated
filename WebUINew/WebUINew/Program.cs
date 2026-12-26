@@ -58,8 +58,7 @@ public class Program
             options.SuppressModelStateInvalidFilter = true;
         });
 
-        //TODO: Missing package reference?
-        //builder.Services.AddSwaggerDocument();
+        builder.Services.AddSwaggerDocument();
 
         var app = builder.Build();
 
@@ -87,11 +86,10 @@ public class Program
         //TODO: Error at runtime -> Missing package reference?
         //app.UseHealthChecks("/health");
 
-        //TODO: Missing package references?
-        //app.UseOpenApi();
-        //app.UseSwaggerUi(settings =>
-        //{
-        //});
+        app.UseOpenApi();
+        app.UseSwaggerUi(settings =>
+        {
+        });
 
         app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
         app.UseHttpsRedirection();
