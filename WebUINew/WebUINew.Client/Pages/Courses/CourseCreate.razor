@@ -1,5 +1,50 @@
-﻿<h3>CourseCreate</h3>
-
-@code {
-    
-}
+﻿<MudDialog>
+    <DialogContent>
+        @if (ErrorVisible)
+        {
+            <MudAlert Severity="Severity.Error">@Localizer["AnErrorOccuredDuringSaving"]</MudAlert>
+        }
+        <div class="row">
+            <div class="col-md-12">
+                <EditForm Model=@CreateCourseInputModel OnSubmit=@FormSubmitted>
+                    <FluentValidationValidator DisableAssemblyScanning="true" />
+                    <CustomValidation @ref="_customValidation" Localizer="Localizer" />
+                    <div class="form-group">
+                        <label for="CourseID">@Localizer["CourseID"]</label>
+                        <InputNumber @bind-Value=CreateCourseInputModel.CourseID class="form-control" id="CourseID" />
+                        <ValidationMessage For="() => CreateCourseInputModel.CourseID" />
+                    </div>
+                    <div class="form-group">
+                        <label for="Title">@Localizer["Title"]</label>
+                        <InputText @bind-Value=CreateCourseInputModel.Title class="form-control" id="Title" />
+                        <ValidationMessage For="() => CreateCourseInputModel.Title" />
+                    </div>
+                    <div class="form-group">
+                        <label for="Credits">@Localizer["Credits"]</label>
+                        <InputNumber @bind-Value=CreateCourseInputModel.Credits class="form-control" id="Credits" />
+                        <ValidationMessage For="() => CreateCourseInputModel.Credits" />
+                    </div>
+                    <div class="form-group">
+                        <label for="Department">@Localizer["Department"]</label>
+                        <MudSelect T="int" AnchorOrigin="Origin.BottomCenter" @bind-Value=CreateCourseInputModel.DepartmentID class="form-control" id="Department">
+                            @if (DepartmentsLookup != null)
+                            {
+                                @foreach (var department in DepartmentsLookup.Departments)
+                                {
+                                    <MudSelectItem Value="@department.DepartmentId">@department.Name</MudSelectItem>
+                                }
+                            }
+                        </MudSelect>
+                        <ValidationMessage For="() => CreateCourseInputModel.DepartmentID" />
+                    </div>
+                    <div class="form-group">
+                        <MudButton ButtonType="ButtonType.Submit"
+                                   StartIcon="fas fa-save"
+                                   Color="Color.Primary">@Localizer["Create"]</MudButton>
+                        <MudButton Color="Color.Primary" OnClick="Cancel">@Localizer["Cancel"]</MudButton>
+                    </div>
+                </EditForm>
+            </div>
+        </div>
+    </DialogContent>
+</MudDialog>
