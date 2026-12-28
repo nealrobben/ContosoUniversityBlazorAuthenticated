@@ -34,9 +34,6 @@ public class Program
         builder.Services.AddApplication();
         builder.Services.AddInfrastructure(builder.Configuration);
 
-        builder.Services.AddMudServices();
-        builder.Services.AddLocalization(opts => { opts.ResourcesPath = "Localization"; });
-
         builder.Services.AddScoped(sp =>
         {
             var navigationManager = sp.GetRequiredService<NavigationManager>();

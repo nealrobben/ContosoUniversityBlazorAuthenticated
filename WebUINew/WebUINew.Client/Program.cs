@@ -1,11 +1,13 @@
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using MudBlazor.Services;
+using System.Globalization;
+using WebUINew.Client.Services;
 
 namespace WebUINew.Client;
 
 internal class Program
 {
-    static async Task Main(string[] args)
+    internal static async Task Main(string[] args)
     {
         var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
@@ -19,6 +21,22 @@ internal class Program
 
         ClientDependencies.Register(builder.Services);
 
-        await builder.Build().RunAsync();
+        var host = builder.Build();
+
+        await SetCulture(host);
+
+        await host.RunAsync();
+    }
+
+    private static async Task SetCulture(WebAssemblyHost host)
+    {
+        var clientSettingService = host.Services.GetRequiredService<ClientSettingService>();
+        if (clientSettingService != null)
+        {
+            var preference = await clientSettingService.GetSettings();
+            var culture = preference != null ? new CultureInfo(preference.LanguageCode) : new CultureInfo("en-US");
+            CultureInfo.DefaultThreadCurrentCulture = culture;
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
+        }
     }
 }
