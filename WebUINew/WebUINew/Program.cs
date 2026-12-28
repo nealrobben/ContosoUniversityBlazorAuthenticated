@@ -91,6 +91,12 @@ public class Program
         app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
         app.UseHttpsRedirection();
 
+        string[] supportedCultures = ["en-US", "nl-NL"];
+        app.UseRequestLocalization(new RequestLocalizationOptions()
+            .SetDefaultCulture(supportedCultures[0])
+            .AddSupportedCultures(supportedCultures)
+            .AddSupportedUICultures(supportedCultures));
+
         app.UseRouting();
 
         app.UseAntiforgery();

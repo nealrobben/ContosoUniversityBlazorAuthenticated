@@ -23,7 +23,8 @@ public partial class CultureSelector
         if (CultureInfo.CurrentCulture != culture)
         {
             await ClientPreferenceService.SetCulture(culture.Name);
-            Nav.NavigateTo(Nav.Uri, forceLoad: true);
+            var redirectUri = new Uri(Nav.Uri).PathAndQuery;
+            Nav.NavigateTo($"Culture/Set?culture={culture.Name}&redirectUri={Uri.EscapeDataString(redirectUri)}", forceLoad: true);
         }
     }
 }
