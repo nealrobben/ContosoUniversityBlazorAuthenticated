@@ -5,7 +5,6 @@ using Infrastructure;
 using Infrastructure.Persistence;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using MudBlazor.Services;
 using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 using WebUINew.Client;
@@ -23,16 +22,29 @@ public class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
-        // Add services to the container.
         builder.Services.AddControllersWithViews(options => options.Filters.Add(new ApiExceptionFilterAttribute()));
         builder.Services.AddRazorPages();
-
         builder.Services.AddRazorComponents()
             .AddInteractiveServerComponents()
             .AddInteractiveWebAssemblyComponents();
 
         builder.Services.AddApplication();
         builder.Services.AddInfrastructure(builder.Configuration);
+
+        builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+
+        builder.Services.AddHttpContextAccessor();
+
+        //TODO: Why error?
+        //builder.Services.AddHealthChecks().AddDbContextCheck<SchoolContext>();
+
+        // Customise default API behaviour
+        builder.Services.Configure<ApiBehaviorOptions>(options =>
+        {
+            options.SuppressModelStateInvalidFilter = true;
+        });
+
+        builder.Services.AddSwaggerDocument();
 
         builder.Services.AddScoped(sp =>
         {
@@ -43,22 +55,7 @@ public class Program
             };
         });
 
-        builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
-
-        builder.Services.AddHttpContextAccessor();
-
-        //TODO: Why error?
-        //builder.Services.AddHealthChecks().AddDbContextCheck<SchoolContext>();
-
         ClientDependencies.Register(builder.Services);
-
-        // Customise default API behaviour
-        builder.Services.Configure<ApiBehaviorOptions>(options =>
-        {
-            options.SuppressModelStateInvalidFilter = true;
-        });
-
-        builder.Services.AddSwaggerDocument();
 
         var app = builder.Build();
 
