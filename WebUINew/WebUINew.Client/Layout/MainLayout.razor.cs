@@ -1,25 +1,29 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
 using MudBlazor;
+using WebUINew.Client.Services;
 using WebUINew.Client.Settings;
 
 namespace WebUINew.Client.Layout;
 
 public partial class MainLayout
 {
-    //[Inject]
-    //public ClientSettingService ClientSettingService { get; set; }
+    [Inject]
+    public ClientSettingService ClientSettingService { get; set; }
 
     [Inject]
     public IStringLocalizer<MainLayout> Localizer { get; set; }
 
     private bool _drawerOpen = true;
-    private MudTheme _currentTheme;
+    private MudTheme _currentTheme = Themes.DefaultTheme;
 
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        //_currentTheme = await ClientSettingService.GetCurrentThemeAsync();
-        _currentTheme = Themes.DefaultTheme;
+        if (firstRender)
+        {
+            _currentTheme = await ClientSettingService.GetCurrentThemeAsync();
+            StateHasChanged();
+        }
     }
 
     private void DrawerToggle()
@@ -29,9 +33,8 @@ public partial class MainLayout
 
     private async Task ToggleDarkMode()
     {
-        //bool isDarkMode = await ClientSettingService.ToggleDarkModeAsync();
-        //_currentTheme = isDarkMode
-        //    ? Themes.DefaultTheme : Themes.DarkTheme;
-        _currentTheme = Themes.DefaultTheme;
+        bool isDarkMode = await ClientSettingService.ToggleDarkModeAsync();
+        _currentTheme = isDarkMode
+            ? Themes.DefaultTheme : Themes.DarkTheme;
     }
 }

@@ -1,4 +1,5 @@
-﻿using MudBlazor;
+﻿using Blazored.LocalStorage;
+using MudBlazor;
 using WebUINew.Client.Settings;
 
 namespace WebUINew.Client.Services;
@@ -7,12 +8,12 @@ public class ClientSettingService
 {
     private const string clientSettingsKey = "ClientSettings";
 
-    //private readonly ILocalStorageService _localStorageService;//TODO
+    private readonly ILocalStorageService _localStorageService;
 
-    //public ClientSettingService(ILocalStorageService localStorageService)
-    //{
-    //    _localStorageService = localStorageService;
-    //}
+    public ClientSettingService(ILocalStorageService localStorageService)
+    {
+        _localStorageService = localStorageService;
+    }
 
     public async Task SetCulture(string languageCode)
     {
@@ -49,12 +50,11 @@ public class ClientSettingService
 
     public async Task<ClientSetting> GetSettings()
     {
-        //return await _localStorageService.GetItemAsync<ClientSetting>(clientSettingsKey) ?? new ClientSetting();
-        return new ClientSetting();//TODO
+        return await _localStorageService.GetItemAsync<ClientSetting>(clientSettingsKey) ?? new ClientSetting();
     }
 
     public async Task SetSettings(ClientSetting setting)
     {
-        //await _localStorageService.SetItemAsync(clientSettingsKey, setting);//TODO
+        await _localStorageService.SetItemAsync(clientSettingsKey, setting);
     }
 }

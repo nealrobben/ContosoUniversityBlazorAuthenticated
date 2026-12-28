@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Components;
 using System.Globalization;
+using WebUINew.Client.Services;
 
 namespace WebUINew.Client.Shared;
 
@@ -8,8 +9,8 @@ public partial class CultureSelector
     [Inject]
     public NavigationManager Nav { get; set; }
 
-    //[Inject]
-    //public ClientSettingService ClientPreferenceService { get; set; }
+    [Inject]
+    public ClientSettingService ClientPreferenceService { get; set; }
 
     private readonly CultureInfo[] _supportedCultures =
     [
@@ -21,7 +22,7 @@ public partial class CultureSelector
     {
         if (CultureInfo.CurrentCulture != culture)
         {
-            //await ClientPreferenceService.SetCulture(culture.Name);
+            await ClientPreferenceService.SetCulture(culture.Name);
             Nav.NavigateTo(Nav.Uri, forceLoad: true);
         }
     }
