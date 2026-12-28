@@ -23,7 +23,7 @@ public class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
-        //builder.Host.UseSerilog();
+        builder.Host.UseSerilog();
 
         builder.Services.AddControllersWithViews(options => options.Filters.Add(new ApiExceptionFilterAttribute()));
         builder.Services.AddRazorPages();
