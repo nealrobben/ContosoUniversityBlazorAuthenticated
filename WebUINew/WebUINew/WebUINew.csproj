@@ -37,6 +37,12 @@
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       </PackageReference>
+    <PackageReference Include="Blazored.FluentValidation" />
+    <PackageReference Include="Blazored.LocalStorage" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Microsoft.Extensions.Localization" />
+    <PackageReference Include="System.Net.Http.Json" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" />
   </ItemGroup>
 
 </Project>

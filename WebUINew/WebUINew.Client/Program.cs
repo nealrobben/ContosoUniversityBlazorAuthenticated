@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using MudBlazor.Services;
-using WebUINew.Client.Services;
 
 namespace WebUINew.Client;
 

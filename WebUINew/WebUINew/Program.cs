@@ -2,13 +2,12 @@ using Application;
 using Application.Common.Interfaces;
 using Application.Program.Commands.SeedData;
 using Infrastructure;
-using Infrastructure;
-using Infrastructure.Persistence;
 using Infrastructure.Persistence;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using MudBlazor.Services;
 using System.Diagnostics.CodeAnalysis;
+using Microsoft.AspNetCore.Components;
 using WebUINew.Client;
 using WebUINew.Components;
 using WebUINew.Filters;
@@ -38,9 +37,13 @@ public class Program
         builder.Services.AddMudServices();
         builder.Services.AddLocalization(opts => { opts.ResourcesPath = "Localization"; });
 
-        builder.Services.AddScoped(sp => new HttpClient
+        builder.Services.AddScoped(sp =>
         {
-            BaseAddress = new Uri(builder.Configuration["BaseAddress"] ?? "https://localhost:5001/") //TODO: 5001 gives errors
+            var navigationManager = sp.GetRequiredService<NavigationManager>();
+            return new HttpClient
+            {
+                BaseAddress = new Uri(navigationManager.BaseUri)
+            };
         });
 
         builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
