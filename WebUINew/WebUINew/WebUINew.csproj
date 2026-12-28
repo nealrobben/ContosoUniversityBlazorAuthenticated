@@ -45,4 +45,8 @@
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Img\ProfilePictures\" />
+  </ItemGroup>
+
 </Project>
