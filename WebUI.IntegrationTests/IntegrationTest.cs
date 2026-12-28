@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc.Testing;
-using WebUI.Server;
+using WebUINew;
 
 namespace WebUI.IntegrationTests;
 

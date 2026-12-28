@@ -2,8 +2,8 @@
 using Domain.Entities;
 using Microsoft.Extensions.DependencyInjection;
 using Shouldly;
-using WebUI.Client.Dtos.Common;
-using WebUI.Client.Dtos.Departments;
+using WebUINew.Client.Dtos.Common;
+using WebUINew.Client.Dtos.Departments;
 
 namespace WebUI.IntegrationTests;
 
