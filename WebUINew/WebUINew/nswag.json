@@ -1,9 +1,9 @@
 ﻿{
-  "runtime": "NetCore31",
+  "runtime": "Net100"
   "defaultVariables": null,
   "documentGenerator": {
     "aspNetCoreToOpenApi": {
-      "project": "WebUI.Server.csproj",
+      "project": "WebUINew.csproj"
       "msBuildProjectExtensionsPath": null,
       "configuration": null,
       "runtime": null,
