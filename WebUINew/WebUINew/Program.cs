@@ -9,6 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 using WebUINew.Client;
 using WebUINew.Components;
+using WebUINew.Extensions;
 using WebUINew.Filters;
 using WebUINew.Services;
 using Serilog;
@@ -21,6 +22,8 @@ public class Program
     public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+
+        //builder.Host.UseSerilog();
 
         builder.Services.AddControllersWithViews(options => options.Filters.Add(new ApiExceptionFilterAttribute()));
         builder.Services.AddRazorPages();
