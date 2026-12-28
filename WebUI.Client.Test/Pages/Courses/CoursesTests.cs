@@ -4,10 +4,10 @@ using FakeItEasy;
 using Microsoft.Extensions.DependencyInjection;
 using MudBlazor;
 using Shouldly;
-using WebUI.Client.Dtos.Common;
-using WebUI.Client.Dtos.Courses;
-using WebUI.Client.Dtos.Departments;
-using WebUI.Client.Services;
+using WebUINew.Client.Dtos.Common;
+using WebUINew.Client.Dtos.Courses;
+using WebUINew.Client.Dtos.Departments;
+using WebUINew.Client.Services;
 using WebUI.Client.Tests.Extensions;
 
 namespace WebUI.Client.Tests.Pages.Courses;
@@ -31,7 +31,7 @@ public class CoursesTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Courses.Courses>();
+        var comp = RenderComponent<WebUINew.Client.Pages.Courses.Courses>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.Find("h2").TrimmedText().ShouldBe("Courses");
@@ -48,7 +48,7 @@ public class CoursesTests : BunitTestBase
         var fakeCourseService = A.Fake<ICourseService>();
         Context.Services.AddScoped(x => fakeCourseService);
 
-        var comp = RenderComponent<Client.Pages.Courses.Courses>();
+        var comp = RenderComponent<WebUINew.Client.Pages.Courses.Courses>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.Find("#SearchButton").ShouldNotBeNull();
@@ -64,7 +64,7 @@ public class CoursesTests : BunitTestBase
         var fakeCourseService = A.Fake<ICourseService>();
         Context.Services.AddScoped(x => fakeCourseService);
 
-        var comp = RenderComponent<Client.Pages.Courses.Courses>();
+        var comp = RenderComponent<WebUINew.Client.Pages.Courses.Courses>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.Find("#BackToFullListButton").ShouldNotBeNull();
@@ -86,7 +86,7 @@ public class CoursesTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Courses.Courses>();
+        var comp = RenderComponent<WebUINew.Client.Pages.Courses.Courses>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.FindAll(".OpenCourseDetailsButton")[0].ShouldNotBeNull();
@@ -110,7 +110,7 @@ public class CoursesTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Courses.Courses>();
+        var comp = RenderComponent<WebUINew.Client.Pages.Courses.Courses>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.FindAll(".OpenCourseEditButton")[0].ShouldNotBeNull();
@@ -134,7 +134,7 @@ public class CoursesTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Courses.Courses>();
+        var comp = RenderComponent<WebUINew.Client.Pages.Courses.Courses>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.FindAll(".CourseDeleteButton")[0].ShouldNotBeNull();
@@ -160,7 +160,7 @@ public class CoursesTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Courses.Courses>();
+        var comp = RenderComponent<WebUINew.Client.Pages.Courses.Courses>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.FindAll(".CourseDeleteButton")[0].ShouldNotBeNull();

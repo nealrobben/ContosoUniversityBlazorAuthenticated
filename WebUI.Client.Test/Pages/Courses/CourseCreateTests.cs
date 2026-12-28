@@ -3,10 +3,10 @@ using FakeItEasy;
 using Microsoft.Extensions.DependencyInjection;
 using MudBlazor;
 using Shouldly;
-using WebUI.Client.Dtos.Courses;
-using WebUI.Client.Dtos.Departments;
-using WebUI.Client.Pages.Courses;
-using WebUI.Client.Services;
+using WebUINew.Client.Dtos.Courses;
+using WebUINew.Client.Dtos.Departments;
+using WebUINew.Client.Pages.Courses;
+using WebUINew.Client.Services;
 using WebUI.Client.Tests.Extensions;
 
 namespace WebUI.Client.Tests.Pages.Courses;

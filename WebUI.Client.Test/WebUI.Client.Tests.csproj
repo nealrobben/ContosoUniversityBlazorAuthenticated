@@ -33,7 +33,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\WebUI\Client\WebUI.Client.csproj" />
+    <ProjectReference Include="..\WebUINew\WebUINew.Client\WebUINew.Client.csproj" />
   </ItemGroup>
 
 </Project>
