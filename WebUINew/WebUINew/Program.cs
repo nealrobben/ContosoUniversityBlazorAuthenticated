@@ -35,8 +35,7 @@ public class Program
 
         builder.Services.AddHttpContextAccessor();
 
-        //TODO: Why error?
-        //builder.Services.AddHealthChecks().AddDbContextCheck<SchoolContext>();
+        builder.Services.AddHealthChecks().AddDbContextCheck<SchoolContext>();
 
         // Customise default API behaviour
         builder.Services.Configure<ApiBehaviorOptions>(options =>
@@ -71,7 +70,7 @@ public class Program
             app.UseWebAssemblyDebugging();
 
             //Do NOT use this method with .Net 5, it will give an exception when processing a request
-            //app.UseDatabaseErrorPage(); //NOSONAR
+            app.UseDatabaseErrorPage(); //NOSONAR
         }
         else
         {
@@ -80,12 +79,12 @@ public class Program
             app.UseHsts();
         }
 
-        //TODO: Error at runtime -> Missing package reference?
-        //app.UseHealthChecks("/health");
+        app.UseHealthChecks("/health");
 
         app.UseOpenApi();
         app.UseSwaggerUi(settings =>
         {
+            //Default url is /swagger, so no need to set it here
         });
 
         app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
