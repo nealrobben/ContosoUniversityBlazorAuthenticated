@@ -30,6 +30,7 @@ public class Program
 
         builder.Services.AddApplication();
         builder.Services.AddInfrastructure(builder.Configuration);
+        builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
         builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
@@ -68,9 +69,6 @@ public class Program
         {
             app.UseDeveloperExceptionPage();
             app.UseWebAssemblyDebugging();
-
-            //Do NOT use this method with .Net 5, it will give an exception when processing a request
-            app.UseDatabaseErrorPage(); //NOSONAR
         }
         else
         {
