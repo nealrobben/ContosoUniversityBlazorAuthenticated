@@ -16,17 +16,18 @@ else
         <MudTabPanel Text="@Localizer["List"]">
             <MudText>
                 <table class="table">
-                    <tr>
-                        <th>
-                            @Localizer["EnrollmentDate"]
-                        </th>
-                        <th>
-                            @Localizer["Students"]
-                        </th>
-                    </tr>
+                    <thead>
+                        <tr>
+                            <th>
+                                @Localizer["EnrollmentDate"]
+                            </th>
+                            <th>
+                                @Localizer["Students"]
+                            </th>
+                        </tr>
+                    </thead>
 
-                    @if (aboutInfo != null)
-                    {
+                    <tbody>
                         @foreach (var item in aboutInfo.Items)
                         {
                             <tr>
@@ -38,7 +39,7 @@ else
                                 </td>
                             </tr>
                         }
-                    }
+                    </tbody>
 
                 </table>
             </MudText>

@@ -3,10 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace WebUINew.Controllers;
 
-[ApiExplorerSettings(IgnoreApi = true)]
-[Route("[controller]/[action]")]
-public class CultureController : ControllerBase
+public class CultureController : ContosoApiController
 {
+    [HttpGet("Set")]
     public IActionResult Set(string culture, string redirectUri)
     {
         Response.Cookies.Append(

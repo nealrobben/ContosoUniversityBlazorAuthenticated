@@ -24,7 +24,7 @@ public partial class CultureSelector
         {
             await ClientPreferenceService.SetCulture(culture.Name);
             var redirectUri = new Uri(Nav.Uri).PathAndQuery;
-            Nav.NavigateTo($"Culture/Set?culture={culture.Name}&redirectUri={Uri.EscapeDataString(redirectUri)}", forceLoad: true);
+            Nav.NavigateTo($"api/Culture/Set?culture={culture.Name}&redirectUri={Uri.EscapeDataString(redirectUri)}", forceLoad: true);
         }
     }
 }
