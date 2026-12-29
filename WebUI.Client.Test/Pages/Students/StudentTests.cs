@@ -26,7 +26,7 @@ public class StudentTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Students.Students>();
+        var comp = RenderComponent<WebUI.Client.Pages.Students.Students>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.Find("h2").TrimmedText().ShouldBe("Students");
@@ -43,7 +43,7 @@ public class StudentTests : BunitTestBase
         var fakeStudentService = A.Fake<IStudentService>();
         Context.Services.AddScoped(x => fakeStudentService);
 
-        var comp = RenderComponent<Client.Pages.Students.Students>();
+        var comp = RenderComponent<WebUI.Client.Pages.Students.Students>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.Find("#SearchButton").ShouldNotBeNull();
@@ -59,7 +59,7 @@ public class StudentTests : BunitTestBase
         var fakeStudentService = A.Fake<IStudentService>();
         Context.Services.AddScoped(x => fakeStudentService);
 
-        var comp = RenderComponent<Client.Pages.Students.Students>();
+        var comp = RenderComponent<WebUI.Client.Pages.Students.Students>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.Find("#BackToFullListButton").ShouldNotBeNull();
@@ -90,7 +90,7 @@ public class StudentTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Students.Students>();
+        var comp = RenderComponent<WebUI.Client.Pages.Students.Students>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.FindAll(".OpenStudentDetailsButton")[0].ShouldNotBeNull();
@@ -114,7 +114,7 @@ public class StudentTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Students.Students>();
+        var comp = RenderComponent<WebUI.Client.Pages.Students.Students>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.FindAll(".OpenStudentEditButton")[0].ShouldNotBeNull();
@@ -138,7 +138,7 @@ public class StudentTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Students.Students>();
+        var comp = RenderComponent<WebUI.Client.Pages.Students.Students>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.FindAll(".StudentDeleteButton")[0].ShouldNotBeNull();
@@ -164,7 +164,7 @@ public class StudentTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Students.Students>();
+        var comp = RenderComponent<WebUI.Client.Pages.Students.Students>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.FindAll(".StudentDeleteButton")[0].ShouldNotBeNull();
