@@ -3,8 +3,8 @@ using Domain.Entities;
 using Domain.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using Shouldly;
-using WebUINew.Client.Dtos.Common;
-using WebUINew.Client.Dtos.Students;
+using WebUI.Client.Dtos.Common;
+using WebUI.Client.Dtos.Students;
 
 namespace WebUI.IntegrationTests;
 

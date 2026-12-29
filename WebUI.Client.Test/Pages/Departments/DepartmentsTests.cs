@@ -4,10 +4,10 @@ using FakeItEasy;
 using Microsoft.Extensions.DependencyInjection;
 using MudBlazor;
 using Shouldly;
-using WebUINew.Client.Dtos.Common;
-using WebUINew.Client.Dtos.Departments;
-using WebUINew.Client.Dtos.Instructors;
-using WebUINew.Client.Services;
+using WebUI.Client.Dtos.Common;
+using WebUI.Client.Dtos.Departments;
+using WebUI.Client.Dtos.Instructors;
+using WebUI.Client.Services;
 using WebUI.Client.Tests.Extensions;
 
 namespace WebUI.Client.Tests.Pages.Departments;
@@ -31,7 +31,7 @@ public class DepartmentsTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<WebUINew.Client.Pages.Departments.Departments>();
+        var comp = RenderComponent<WebUI.Client.Pages.Departments.Departments>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.Find("h2").TrimmedText().ShouldBe("Departments");
@@ -48,7 +48,7 @@ public class DepartmentsTests : BunitTestBase
         var fakeDepartmentService = A.Fake<IDepartmentService>();
         Context.Services.AddScoped(x => fakeDepartmentService);
 
-        var comp = RenderComponent<WebUINew.Client.Pages.Departments.Departments>();
+        var comp = RenderComponent<WebUI.Client.Pages.Departments.Departments>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.Find("#SearchButton").ShouldNotBeNull();
@@ -63,7 +63,7 @@ public class DepartmentsTests : BunitTestBase
         var fakeDepartmentService = A.Fake<IDepartmentService>();
         Context.Services.AddScoped(x => fakeDepartmentService);
 
-        var comp = RenderComponent<WebUINew.Client.Pages.Departments.Departments>();
+        var comp = RenderComponent<WebUI.Client.Pages.Departments.Departments>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.Find("#BackToFullListButton").ShouldNotBeNull();
@@ -83,7 +83,7 @@ public class DepartmentsTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<WebUINew.Client.Pages.Departments.Departments>();
+        var comp = RenderComponent<WebUI.Client.Pages.Departments.Departments>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.FindAll(".OpenDepartmentDetailsButton")[0].ShouldNotBeNull();
@@ -106,7 +106,7 @@ public class DepartmentsTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<WebUINew.Client.Pages.Departments.Departments>();
+        var comp = RenderComponent<WebUI.Client.Pages.Departments.Departments>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.FindAll(".OpenDepartmentEditButton")[0].ShouldNotBeNull();
@@ -129,7 +129,7 @@ public class DepartmentsTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<WebUINew.Client.Pages.Departments.Departments>();
+        var comp = RenderComponent<WebUI.Client.Pages.Departments.Departments>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.FindAll(".DepartmentDeleteButton")[0].ShouldNotBeNull();
@@ -154,7 +154,7 @@ public class DepartmentsTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<WebUINew.Client.Pages.Departments.Departments>();
+        var comp = RenderComponent<WebUI.Client.Pages.Departments.Departments>();
         Assert.NotEmpty(comp.Markup.Trim());
 
         comp.FindAll(".DepartmentDeleteButton")[0].ShouldNotBeNull();

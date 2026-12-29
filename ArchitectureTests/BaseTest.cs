@@ -3,8 +3,8 @@ using ArchUnitNET.Domain;
 using ArchUnitNET.Loader;
 using Domain.Common;
 using Infrastructure.Services;
-using WebUINew.Client.Pages.Courses;
-using WebUINew.Controllers;
+using WebUI.Client.Pages.Courses;
+using WebUI.Controllers;
 using Assembly = System.Reflection.Assembly;
 
 namespace ArchitectureTests;

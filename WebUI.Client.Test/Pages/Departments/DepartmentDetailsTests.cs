@@ -4,9 +4,9 @@ using FakeItEasy;
 using Microsoft.Extensions.DependencyInjection;
 using MudBlazor;
 using Shouldly;
-using WebUINew.Client.Dtos.Departments;
-using WebUINew.Client.Pages.Departments;
-using WebUINew.Client.Services;
+using WebUI.Client.Dtos.Departments;
+using WebUI.Client.Pages.Departments;
+using WebUI.Client.Services;
 using WebUI.Client.Tests.Extensions;
 
 namespace WebUI.Client.Tests.Pages.Departments;

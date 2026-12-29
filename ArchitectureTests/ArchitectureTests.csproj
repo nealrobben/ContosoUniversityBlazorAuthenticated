@@ -32,8 +32,8 @@
     <ProjectReference Include="..\Application\Application.csproj" />
     <ProjectReference Include="..\Domain\Domain.csproj" />
     <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
-    <ProjectReference Include="..\WebUINew\WebUINew.Client\WebUINew.Client.csproj" />
-    <ProjectReference Include="..\WebUINew\WebUINew\WebUINew.csproj" />
+    <ProjectReference Include="..\WebUI\WebUI.Client\WebUI.Client.csproj" />
+    <ProjectReference Include="..\WebUI\WebUI\WebUI.csproj" />
   </ItemGroup>
 
 </Project>

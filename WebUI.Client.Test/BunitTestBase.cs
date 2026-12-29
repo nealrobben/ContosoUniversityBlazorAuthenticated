@@ -3,8 +3,8 @@ using FluentValidation;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
 using MudBlazor.Services;
-using WebUINew.Client.InputModels.Courses;
-using WebUINew.Client.Shared;
+using WebUI.Client.InputModels.Courses;
+using WebUI.Client.Shared;
 
 namespace WebUI.Client.Tests;
 
