@@ -13,7 +13,7 @@ public class FileUploadService : IFileUploadService
 {
     private readonly HttpClient _http;
 
-    const long MaxFileSize = 1024 * 1024 * 15;
+    const long MaxFileSize = 1024 * 1024 * 7;
 
     public FileUploadService(HttpClient http)
     {

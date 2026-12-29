@@ -17,6 +17,7 @@ public class FileController : ContosoApiController
     }
 
     [HttpPost]
+    [RequestSizeLimit(8_388_608)]
     public async Task<ActionResult<IList<UploadResultDto>>> UploadFiles([FromForm] IEnumerable<IFormFile> files)
     {
         var resourcePath = new Uri($"{Request.Scheme}://{Request.Host}/");
