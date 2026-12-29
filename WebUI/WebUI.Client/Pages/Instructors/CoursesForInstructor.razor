@@ -1,0 +1,28 @@
+﻿@if (SelectedInstructorId != null)
+{
+    <h3>@Localizer["CoursesTaughtByInstructor"]</h3>
+
+    <MudTable Items="CourseForInstructorOverview.Courses" Dense="true" Hover="true" Breakpoint="Breakpoint.Sm"
+              RowClassFunc="@CoursesSelectRowClassFunc" id="CoursesForInstructorTable">
+        <HeaderContent>
+            <MudTh></MudTh>
+            <MudTh>@Localizer["CourseID"]</MudTh>
+            <MudTh>@Localizer["Title"]</MudTh>
+            <MudTh>@Localizer["Department"]</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd>
+                <MudIconButton @onclick="@(() => OnCourseSelected.InvokeAsync(context.CourseId))"
+                               title="@Localizer["Select"]"
+                               Variant="Variant.Filled"
+                               Icon="fas fa-hand-pointer"
+                               Color="Color.Primary" Size="Size.Small"
+                               Class="CourseSelectButton">
+                </MudIconButton>
+            </MudTd>
+            <MudTd>@context.CourseId</MudTd>
+            <MudTd>@context.Title</MudTd>
+            <MudTd>@context.DepartmentName</MudTd>
+        </RowTemplate>
+    </MudTable>
+}

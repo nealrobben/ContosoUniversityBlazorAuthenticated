@@ -1,19 +1,18 @@
 ﻿using AutoFixture;
 using Bunit;
 using FakeItEasy;
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using MudBlazor;
+using Shouldly;
 using WebUI.Client.Dtos.Common;
 using WebUI.Client.Dtos.Courses;
 using WebUI.Client.Dtos.Instructors;
 using WebUI.Client.Dtos.Students;
 using WebUI.Client.Enums;
 using WebUI.Client.Services;
-using WebUI.Client.Test.Extensions;
-using Xunit;
+using WebUI.Client.Tests.Extensions;
 
-namespace WebUI.Client.Test.Pages.Instructors;
+namespace WebUI.Client.Tests.Pages.Instructors;
 
 public class InstructorsTests : BunitTestBase
 {
@@ -36,11 +35,11 @@ public class InstructorsTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Instructors.Instructors>();
+        var comp = RenderComponent<WebUI.Client.Pages.Instructors.Instructors>();
         Assert.NotEmpty(comp.Markup.Trim());
 
-        comp.Find("h2").TrimmedText().Should().Be("Instructors");
-        comp.Find("#CreateButton").Should().NotBeNull();
+        comp.Find("h2").TrimmedText().ShouldBe("Instructors");
+        comp.Find("#CreateButton").ShouldNotBeNull();
 
         comp.Find("#CreateButton").Click();
 
@@ -59,10 +58,10 @@ public class InstructorsTests : BunitTestBase
         var fakeStudentService = A.Fake<IStudentService>();
         Context.Services.AddScoped(x => fakeStudentService);
 
-        var comp = RenderComponent<Client.Pages.Instructors.Instructors>();
+        var comp = RenderComponent<WebUI.Client.Pages.Instructors.Instructors>();
         Assert.NotEmpty(comp.Markup.Trim());
 
-        comp.Find("#SearchButton").Should().NotBeNull();
+        comp.Find("#SearchButton").ShouldNotBeNull();
         comp.Find("#SearchButton").Click();
 
         A.CallTo(() => fakeInstructorService.GetAllAsync(A<string>.Ignored, A<int?>.Ignored, A<string>.Ignored, A<int?>.Ignored, A<CancellationToken>.Ignored)).MustHaveHappened();
@@ -80,10 +79,10 @@ public class InstructorsTests : BunitTestBase
         var fakeStudentService = A.Fake<IStudentService>();
         Context.Services.AddScoped(x => fakeStudentService);
 
-        var comp = RenderComponent<Client.Pages.Instructors.Instructors>();
+        var comp = RenderComponent<WebUI.Client.Pages.Instructors.Instructors>();
         Assert.NotEmpty(comp.Markup.Trim());
 
-        comp.Find("#BackToFullListButton").Should().NotBeNull();
+        comp.Find("#BackToFullListButton").ShouldNotBeNull();
         comp.Find("#BackToFullListButton").Click();
 
         A.CallTo(() => fakeInstructorService.GetAllAsync(A<string>.Ignored, A<int?>.Ignored, A<string>.Ignored, A<int?>.Ignored, A<CancellationToken>.Ignored)).MustHaveHappened();
@@ -106,10 +105,10 @@ public class InstructorsTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Instructors.Instructors>();
+        var comp = RenderComponent<WebUI.Client.Pages.Instructors.Instructors>();
         Assert.NotEmpty(comp.Markup.Trim());
 
-        comp.FindAll(".OpenInstructorDetailsButton")[0].Should().NotBeNull();
+        comp.FindAll(".OpenInstructorDetailsButton")[0].ShouldNotBeNull();
         comp.FindAll(".OpenInstructorDetailsButton")[0].Click();
 
         Assert.NotEmpty(dialog.Markup.Trim());
@@ -135,10 +134,10 @@ public class InstructorsTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Instructors.Instructors>();
+        var comp = RenderComponent<WebUI.Client.Pages.Instructors.Instructors>();
         Assert.NotEmpty(comp.Markup.Trim());
 
-        comp.FindAll(".OpenInstructorEditButton")[0].Should().NotBeNull();
+        comp.FindAll(".OpenInstructorEditButton")[0].ShouldNotBeNull();
         comp.FindAll(".OpenInstructorEditButton")[0].Click();
 
         Assert.NotEmpty(dialog.Markup.Trim());
@@ -161,15 +160,15 @@ public class InstructorsTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Instructors.Instructors>();
+        var comp = RenderComponent<WebUI.Client.Pages.Instructors.Instructors>();
         Assert.NotEmpty(comp.Markup.Trim());
 
-        comp.FindAll(".InstructorDeleteButton")[0].Should().NotBeNull();
+        comp.FindAll(".InstructorDeleteButton")[0].ShouldNotBeNull();
         comp.FindAll(".InstructorDeleteButton")[0].Click();
 
         Assert.NotEmpty(dialog.Markup.Trim());
 
-        dialog.Find(".mud-dialog-content").TrimmedText().Should().Be($"Are you sure you want to delete Instructor {instructorsOverviewDto.Records[0].FullName}?");
+        dialog.Find(".mud-dialog-content").TrimmedText().ShouldBe($"Are you sure you want to delete Instructor {instructorsOverviewDto.Records[0].FullName}?");
     }
 
     [Fact]
@@ -189,15 +188,15 @@ public class InstructorsTests : BunitTestBase
 
         var dialog = RenderComponent<MudDialogProvider>();
 
-        var comp = RenderComponent<Client.Pages.Instructors.Instructors>();
+        var comp = RenderComponent<WebUI.Client.Pages.Instructors.Instructors>();
         Assert.NotEmpty(comp.Markup.Trim());
 
-        comp.FindAll(".InstructorDeleteButton")[0].Should().NotBeNull();
+        comp.FindAll(".InstructorDeleteButton")[0].ShouldNotBeNull();
         comp.FindAll(".InstructorDeleteButton")[0].Click();
 
         Assert.NotEmpty(dialog.Markup.Trim());
 
-        dialog.FindAll("button")[1].Should().NotBeNull();
+        dialog.FindAll("button")[1].ShouldNotBeNull();
         dialog.FindAll("button")[1].Click();
 
         A.CallTo(() => fakeInstructorService.DeleteAsync(A<string>.Ignored)).MustHaveHappened();
@@ -221,15 +220,15 @@ public class InstructorsTests : BunitTestBase
         var fakeStudentService = A.Fake<IStudentService>();
         Context.Services.AddScoped(x => fakeStudentService);
 
-        var comp = RenderComponent<Client.Pages.Instructors.Instructors>();
+        var comp = RenderComponent<WebUI.Client.Pages.Instructors.Instructors>();
         Assert.NotEmpty(comp.Markup.Trim());
 
-        comp.FindAll("#CoursesForInstructorTable").Should().BeEmpty();
+        comp.FindAll("#CoursesForInstructorTable").ShouldBeEmpty();
 
-        comp.FindAll(".InstructorSelectButton")[0].Should().NotBeNull();
+        comp.FindAll(".InstructorSelectButton")[0].ShouldNotBeNull();
         comp.FindAll(".InstructorSelectButton")[0].Click();
 
-        comp.FindAll("#CoursesForInstructorTable").Should().NotBeEmpty();
+        comp.FindAll("#CoursesForInstructorTable").ShouldNotBeEmpty();
     }
 
     [Fact]
@@ -251,11 +250,7 @@ public class InstructorsTests : BunitTestBase
         {
             Students =
             {
-                new StudentForCourseDto
-                {
-                    StudentName = "Student X",
-                    StudentGrade = (int ?) Grade.A
-                }
+                new StudentForCourseDto("Student X", (int ?) Grade.A)
             }
         };
 
@@ -263,17 +258,17 @@ public class InstructorsTests : BunitTestBase
         A.CallTo(() => fakeStudentService.GetStudentsForCourse("2")).Returns(studentsForCourseDto);
         Context.Services.AddScoped(x => fakeStudentService);
 
-        var comp = RenderComponent<Client.Pages.Instructors.Instructors>();
+        var comp = RenderComponent<WebUI.Client.Pages.Instructors.Instructors>();
         Assert.NotEmpty(comp.Markup.Trim());
 
-        comp.FindAll(".InstructorSelectButton")[0].Should().NotBeNull();
+        comp.FindAll(".InstructorSelectButton")[0].ShouldNotBeNull();
         comp.FindAll(".InstructorSelectButton")[0].Click();
 
-        comp.FindAll("#StudentsForCourse").Should().BeEmpty();
+        comp.FindAll("#StudentsForCourse").ShouldBeEmpty();
 
-        comp.FindAll(".CourseSelectButton")[0].Should().NotBeNull();
+        comp.FindAll(".CourseSelectButton")[0].ShouldNotBeNull();
         comp.FindAll(".CourseSelectButton")[0].Click();
 
-        comp.FindAll("#StudentsForCourse").Should().NotBeEmpty();
+        comp.FindAll("#StudentsForCourse").ShouldNotBeEmpty();
     }
 }

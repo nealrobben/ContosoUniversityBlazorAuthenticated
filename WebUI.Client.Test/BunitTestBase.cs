@@ -6,16 +6,16 @@ using MudBlazor.Services;
 using WebUI.Client.InputModels.Courses;
 using WebUI.Client.Shared;
 
-namespace WebUI.Client.Test;
+namespace WebUI.Client.Tests;
 
-public abstract class BunitTestBase
+public class BunitTestBase
 {
     private bool _mudPopoverAdded;
-    protected TestContext Context { get; }
+    protected BunitContext Context { get; }
 
     protected BunitTestBase()
     {
-        Context = new TestContext();
+        Context = new BunitContext();
 
         Context.JSInterop.Mode = JSRuntimeMode.Loose;
 
@@ -33,14 +33,14 @@ public abstract class BunitTestBase
     private IRenderedComponent<IComponent> RenderWithMudPopover<TComponent>()
         where TComponent : IComponent
     {
-        return Context.RenderComponent<UnitTestLayout>(hostParams => hostParams
-        .AddChildContent<TComponent>());
+        return Context.Render<UnitTestLayout>(hostParams => hostParams
+            .AddChildContent<TComponent>());
     }
 
     private IRenderedComponent<IComponent> RenderWithoutMudPopover<TComponent>()
         where TComponent : IComponent
     {
-        return (IRenderedComponent<IComponent>)Context.RenderComponent<TComponent>();
+        return (IRenderedComponent<IComponent>)Context.Render<TComponent>();
     }
 
     protected IRenderedComponent<IComponent> RenderComponent<TComponent>()
